@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "daisyui": "^5.8.3",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -20,7 +22,8 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "^4.3.3",
     "typescript": "^5"
-  }
+  },
+  "browserslist": "> 1%"
 }
