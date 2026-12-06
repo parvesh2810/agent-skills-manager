@@ -1,12 +1,16 @@
 import Link from "next/link";
-import { SKILLS } from "./SKILL";
+import { getSkills } from "./SKILL";
 
-const SkillsPage = () => {
-    console.log("I am Skill Page");
-    const skills = SKILLS;
+const SkillsPage = async () => {
+    const skills = await getSkills();
     return (
         <div>
             <h1>Skills</h1>
+            <Link href="/skills/create">
+                <button className="btn btn-primary">Create Skill</button>
+            </Link>
+            <br />
+            <br />
             <ul>
                 {skills.map((skill) => (
                     <li key={skill.id}>

@@ -1,5 +1,4 @@
 const AboutPage = () => {
-    console.log("I am About Page")
     return (
         <div>
             <h1>About</h1>

@@ -4,6 +4,7 @@ import { SKILLS } from "../SKILL";
 type Props = { params: Promise<{ id: string }> };
 
 export default function SkillsDetailsPage({ params }: Props) {
+    console.log("I am Skill Details Page static Part", { params });
     return (
         <Suspense fallback={<div></div>}>
             <SkillDetails params={params} />
@@ -14,7 +15,6 @@ export default function SkillsDetailsPage({ params }: Props) {
 async function SkillDetails({ params }: Props) {
     const { id } = await params;
     const skill = SKILLS.find((skill) => skill.id === id);
-    console.log("I am Skill Details Page Dynamic Part", { id, skill });
 
     if (!skill) return <p>Skill not found</p>;
 
@@ -23,6 +23,7 @@ async function SkillDetails({ params }: Props) {
             <p>Id: {skill.id}</p>
             <h1>Name: {skill.name}</h1>
             <p>Description: {skill.description}</p>
+            <p>Category: {skill.category}</p>
         </div>
     );
 }
