@@ -4,14 +4,12 @@ import { getSkills } from "./SKILL";
 const SkillsPage = async () => {
     const skills = await getSkills();
     return (
-        <div>
+        <section className="p-4 flex flex-col gap-4 mx-auto max-w-md">
             <h1>Skills</h1>
-            <Link href="/skills/create">
-                <button className="btn btn-primary">Create Skill</button>
+            <Link className="btn btn-primary self-end" href="/skills/create">
+                Create Skill
             </Link>
-            <br />
-            <br />
-            <ul>
+            <ul className='menu'>
                 {skills.map((skill) => (
                     <li key={skill.id}>
                         <Link href={`/skills/${skill.id}`}>
@@ -20,7 +18,7 @@ const SkillsPage = async () => {
                     </li>
                 ))}
             </ul>
-        </div>
+        </section>
     );
 }
 

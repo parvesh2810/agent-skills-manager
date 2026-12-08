@@ -21,6 +21,7 @@ export let SKILLS: Skill[] = [
 ]
 
 export async function getSkills() {
+    await new Promise((resolve) => setTimeout(() => resolve(null), 5000));
     return [...SKILLS];
 }
 
