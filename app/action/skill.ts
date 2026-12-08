@@ -19,7 +19,7 @@ export async function createskill(prevstate: any, formData: FormData) {
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
     };
-    addSkill(newSkill);
+    await addSkill(newSkill);
     revalidatePath("/skills");
     redirect("/skills");
 }

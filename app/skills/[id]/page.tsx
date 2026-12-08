@@ -1,21 +1,13 @@
-import { Suspense } from "react";
-import { SKILLS } from "../SKILL";
+import { getSkills, SKILLS } from "../SKILL";
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: { id: string } };
 
-export default function SkillsDetailsPage({ params }: Props) {
-    console.log("I am Skill Details Page static Part", { params });
-    return (
-        <Suspense fallback={<div></div>}>
-            <SkillDetails params={params} />
-        </Suspense>
-    );
-}
-// Dynamic part: awaits params and streams in
-async function SkillDetails({ params }: Props) {
+export const instant = false
+
+export default async function SkillsDetailsPage({ params }: Props) {
     const { id } = await params;
-    const skill = SKILLS.find((skill) => skill.id === id);
-
+    const skills = await getSkills();
+    const skill = skills.find((skill) => skill.id === id);
     if (!skill) return <p>Skill not found</p>;
 
     return (
