@@ -16,6 +16,8 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({ user: null }, { status: 401 });
     }
 
+    console.log("Authenticated user:", payload);
+
     return NextResponse.json({
         user: {
             id: payload.userId,
