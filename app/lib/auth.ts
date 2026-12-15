@@ -1,16 +1,27 @@
 import bcrypt from "bcryptjs";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { SignJWT, jwtVerify } from "jose";
+import type { JWTPayload } from "jose";
 
 const SALT_ROUNDS = 10;
 const TOKEN_EXPIRY_HOURS = parseInt(process.env.AUTH_TOKEN_EXPIRY_HOURS || "24");
 const AUTH_COOKIE_NAME = "auth_token";
+const secretKey = process.env.JWT_SECRET;
+const encodedKey = new TextEncoder().encode(secretKey);
+const JWT_ISSUER = "agent-skills-manager";
+const JWT_AUDIENCE = "agent-skills-web";
 
 export interface TokenPayload {
   userId: number;
   email: string;
   name: string;
-  exp: number;
+}
+
+export interface TokenPayload extends JWTPayload {
+  userId: number;
+  email: string;
+  name: string;
 }
 
 /**
@@ -31,39 +42,56 @@ export async function verifyPassword(
 }
 
 /**
- * Generate a simple base64 encoded token with expiration
- * In production, use a proper JWT library
+ * Generate a JWT token for a user
+ * Note: This implementation uses the jose library for JWT handling.
  */
-export function generateToken(user: {
+export async function generateToken(user: {
   id: number;
   email: string;
   name: string;
-}): string {
+}): Promise<string> {
   const payload: TokenPayload = {
     userId: user.id,
     email: user.email,
     name: user.name,
-    exp: Date.now() + TOKEN_EXPIRY_HOURS * 60 * 60 * 1000,
   };
 
-  return Buffer.from(JSON.stringify(payload)).toString("base64");
+  return new SignJWT(payload)
+    .setProtectedHeader({ alg: "HS256" })
+    .setSubject(String(user.id))
+    .setExpirationTime(`${TOKEN_EXPIRY_HOURS}h`)
+    .setIssuer(JWT_ISSUER)
+    .setAudience(JWT_AUDIENCE)
+    .setIssuedAt()
+    .sign(encodedKey)
 }
 
 /**
  * Verify and decode a token
  */
-export function verifyToken(token: string): TokenPayload | null {
+export async function verifyToken(token: string): Promise<TokenPayload | null> {
   try {
-    const payload = JSON.parse(
-      Buffer.from(token, "base64").toString("utf-8")
-    ) as TokenPayload;
-
-    // Check expiration
-    if (payload.exp < Date.now()) {
+    const { payload } = await jwtVerify(token, encodedKey, {
+      algorithms: ["HS256"],
+      issuer: JWT_ISSUER,
+      audience: JWT_AUDIENCE,
+      requiredClaims: ["sub", "exp", "iat"],
+    });
+    const userId = Number(payload.sub);
+    if (
+      !Number.isSafeInteger(userId) ||
+      userId <= 0 ||
+      typeof payload.email !== "string" ||
+      typeof payload.name !== "string"
+    ) {
       return null;
     }
 
-    return payload;
+    return {
+      userId,
+      email: payload.email,
+      name: payload.name,
+    };
   } catch {
     return null;
   }
@@ -109,7 +137,7 @@ export async function getAuthToken(): Promise<string | null> {
 export async function getCurrentUser(): Promise<TokenPayload | null> {
   const token = await getAuthToken();
   if (!token) return null;
-  return verifyToken(token);
+  return await verifyToken(token);
 }
 
 /**
