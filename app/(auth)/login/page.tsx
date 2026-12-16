@@ -106,6 +106,14 @@ export default function LoginPage() {
           Sign up
         </Link>
       </p>
+      <div className="divider">OR</div>
+
+      <a
+        href="/api/auth/google"
+        className="btn btn-outline w-full"
+      >
+        Continue with Google
+      </a>
     </>
   );
 }

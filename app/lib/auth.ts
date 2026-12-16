@@ -11,6 +11,14 @@ const secretKey = process.env.JWT_SECRET;
 const encodedKey = new TextEncoder().encode(secretKey);
 const JWT_ISSUER = "agent-skills-manager";
 const JWT_AUDIENCE = "agent-skills-web";
+
+if (!secretKey) {
+  throw new Error("JWT_SECRET is missing");
+}
+
+if (encodedKey.byteLength < 32) {
+  throw new Error("JWT_SECRET must contain at least 32 bytes");
+}
 export interface TokenPayload extends JWTPayload {
   userId: number;
   email: string;
