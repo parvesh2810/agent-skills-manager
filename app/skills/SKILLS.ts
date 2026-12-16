@@ -28,5 +28,4 @@ export async function getSkills() {
 export async function addSkill(skill: Skill) {
   await new Promise((resolve) => setTimeout(resolve, 3000));
   SKILLS = [...SKILLS, skill]
-  console.log('Skills updated', SKILLS)
 }

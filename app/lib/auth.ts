@@ -11,13 +11,6 @@ const secretKey = process.env.JWT_SECRET;
 const encodedKey = new TextEncoder().encode(secretKey);
 const JWT_ISSUER = "agent-skills-manager";
 const JWT_AUDIENCE = "agent-skills-web";
-
-export interface TokenPayload {
-  userId: number;
-  email: string;
-  name: string;
-}
-
 export interface TokenPayload extends JWTPayload {
   userId: number;
   email: string;
