@@ -18,6 +18,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Agent Skills Manager",
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+  },
   description:
     "Create, manage, and share AI agent skills. A Next.js demo showcasing SSG, SSR, ISR, and CSR patterns with Prisma and DaisyUI.",
   openGraph: {
